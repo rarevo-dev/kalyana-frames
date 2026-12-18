@@ -3,16 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { p } from "@/data/site";
+import { p, photos } from "@/data/site";
+
+const all = photos.map((x) => x.src.replace("/photos/", "").replace(".webp", ""));
 
 const pics = ["couple-lights", "bride-red-lehenga", "haldi-fun", "henna-hands", "bride-south", "varmala-couple", "mandap-day", "bride-pink", "couple-palace", "mehendi-circle", "bride-jewels", "couple-flowers", "ritual-hands", "bride-closeup", "haldi-flowers", "couple-laughing"];
-
-/** Point on a heart curve, t in [0, 2π). Returns x,y in roughly -1..1. */
-function heart(t: number) {
-  const x = 16 * Math.sin(t) ** 3;
-  const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-  return { x: x / 17, y: -y / 17 };
-}
 
 const petalColors = ["#f2a20c", "#e8590c", "#f7c948", "#c92a2a", "#fab005"];
 
@@ -23,17 +18,17 @@ export function WelcomeIntro() {
   // Photos placed around a heart outline; each flies in from far away.
   const tiles = useMemo(
     () =>
-      pics.map((name, i) => {
-        const { x, y } = heart(((i + 0.5) / pics.length) * Math.PI * 2);
-        const ang = (i * 137.5 * Math.PI) / 180;
+      Array.from({ length: 40 }, (_, i) => {
+        const col = i % 8, row = Math.floor(i / 8);
+        const dx = col - 3.5, dy = row - 2;
+        const dist = Math.hypot(dx, dy);
         return {
-          name,
-          x, y,
-          r: ((i * 53) % 24) - 12,
-          fx: `${Math.cos(ang) * 120}vw`,
-          fy: `${Math.sin(ang) * 120}vh`,
-          fr: `${((i * 97) % 180) - 90}deg`,
-          delay: 1.2 + i * 0.12,
+          key: i,
+          name: all[(i * 11) % all.length],
+          fx: `${dx * 40}px`,
+          fy: `${dy * 40}px`,
+          fr: `${((i * 37) % 40) - 20}deg`,
+          delay: 1.3 + dist * 0.28 + (i % 3) * 0.05,
         };
       }),
     [],
@@ -67,34 +62,31 @@ export function WelcomeIntro() {
         ))}
       </div>
 
-      {/* heart of photos */}
-      <div className="absolute left-1/2 top-[37%] h-[min(88vw,58vh,560px)] w-[min(88vw,58vh,560px)] -translate-x-1/2 -translate-y-1/2">
-        {tiles.map((t) => (
-          <div
-            key={t.name}
-            className="fly-in absolute h-[20%] w-[16%] -translate-x-1/2 -translate-y-1/2"
-            style={{ left: `${50 + t.x * 44}%`, top: `${48 + t.y * 44}%`, ["--fx" as string]: t.fx, ["--fy" as string]: t.fy, ["--fr" as string]: t.fr, ["--r" as string]: `${t.r}deg`, animationDelay: `${t.delay}s` }}
-          >
-            <div className="relative h-full w-full bg-white p-[5%] pb-[14%] shadow-[0_10px_24px_rgba(0,0,0,0.45)]">
-              <div className="relative h-full w-full overflow-hidden">
-                <Image src={p(t.name)} alt="" fill sizes="120px" quality={60} className="object-cover" />
-              </div>
+      {/* big heart fully covered with tall photos */}
+      <div className="absolute left-1/2 top-[38%] w-[min(94vw,64vh,700px)] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_28px_rgba(196,151,63,0.45)]" style={{ aspectRatio: "100 / 92" }}>
+        <div className="heart-mask absolute inset-0 grid grid-cols-8 grid-rows-5 gap-[3px] bg-gold">
+          {tiles.map((t) => (
+            <div
+              key={t.key}
+              className="fly-in relative overflow-hidden"
+              style={{ ["--fx" as string]: t.fx, ["--fy" as string]: t.fy, ["--fr" as string]: t.fr, ["--r" as string]: "0deg", animationDelay: `${t.delay}s` }}
+            >
+              <Image src={p(t.name)} alt="" fill sizes="(min-width:768px) 110px, 14vw" quality={60} className="object-cover" />
             </div>
-          </div>
-        ))}
-
-        {/* title in the middle of the heart */}
+          ))}
         </div>
-      <div className="absolute inset-x-0 top-[70%] flex flex-col items-center px-6 text-center">
-          <p className="rise label-caps text-gold" style={{ animationDelay: "3.4s" }}>शुभ विवाह · Welcome</p>
-          <h1 className="rise title-serif mt-3 text-[clamp(30px,6.4vmin,60px)]" style={{ animationDelay: "3.7s" }}>
+      </div>
+
+      <div className="absolute inset-x-0 top-[71%] flex flex-col items-center px-6 text-center">
+          <p className="rise label-caps text-gold" style={{ animationDelay: "3.2s" }}>शुभ विवाह · Welcome</p>
+          <h1 className="rise title-serif mt-3 text-[clamp(30px,6.4vmin,60px)]" style={{ animationDelay: "3.5s" }}>
             Kalyana <span className="amp text-gold">&</span> Frames
           </h1>
-          <p className="rise mt-3 text-[clamp(12px,2vmin,16px)] text-white/80" style={{ animationDelay: "4.1s" }}>Every ritual. Every tear. Every forever.</p>
+          <p className="rise mt-3 text-[clamp(12px,2vmin,16px)] text-white/80" style={{ animationDelay: "3.9s" }}>Every ritual. Every tear. Every forever.</p>
         </div>
 
       {/* enter */}
-      <div className="rise absolute inset-x-0 bottom-[4%] flex flex-col items-center gap-3" style={{ animationDelay: "4.6s" }}>
+      <div className="rise absolute inset-x-0 bottom-[3%] flex flex-col items-center gap-3" style={{ animationDelay: "4.6s" }}>
         <Link href="/home" className="glow-pulse label-caps inline-flex h-12 items-center gap-2 rounded-full bg-gold px-9 text-night transition hover:bg-[#d8ae59]">
           Enter the celebration
         </Link>
