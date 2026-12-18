@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* Scan all app source explicitly (auto-detection skips some dynamic route folders like [id]) */
+@source "../";
+
+/* Kalyana Frames — warm ivory, maroon & gold, inspired by the KalyanMithra daylight UI */
+@theme {
+  --color-canvas: #fdfaf6;   /* page background (warm white) */
+  --color-panel: #ffffff;    /* cards and form fields */
+  --color-sand: #f5eee6;     /* soft alternate sections */
+  --color-sand-dark: #ebe1d6;
+  --color-blush: #f3e4d8;
+  --color-brand: #8e2a2a;    /* sindoor maroon */
+  --color-brand-dark: #6d1f1f;
+  --color-brand-light: #f7e9e4;
+  --color-gold: #c4973f;
+  --color-ink: #2b211c;      /* main text (deep brown-black) */
+  --color-muted: #7d6e64;
+  --color-line: #e8ddd2;
+  --color-night: #1f1512;
+  --radius-card: 2px;
+  --breakpoint-3xl: 110rem;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color-scheme: light;
+  overflow-x: clip;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+[id] { scroll-margin-top: 90px; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.5s ease-out both; }
+
+/* Scroll reveal (added by ScrollReveal.tsx only to elements below the fold) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.reveal-in { opacity: 1; transform: none; }
+
+/* Gold hairline on hover for framed cards */
+.frame { transition: box-shadow 0.4s ease, outline-color 0.4s ease; outline: 1px solid transparent; outline-offset: -1px; }
+article.frame:hover { outline-color: var(--color-gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-up { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Fluid width: content reaches the screen edges with an even margin on every screen size */
+@utility site-container {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1840px;
+  padding-inline: clamp(1.25rem, 4vw, 5rem);
+}
+
+/* White photo frame with soft shadow */
+@utility frame {
+  background: var(--color-panel);
+  padding: 8px;
+  border-radius: 2px;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 14px 34px rgba(43, 33, 28, 0.08);
+  @media (width >= 48rem) { padding: 10px; }
+}
+
+/* Spaced uppercase serif headings */
+/* Bold slab serif headings, like the reference */
+@utility title-serif {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+}
+
+/* Decorative italic ampersand */
+@utility amp {
+  font-family: var(--font-amp), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+}
+
+/* Numbers in the original site's rounded Comfortaa style (text keeps its own font) */
+@utility font-num {
+  font-family: var(--font-numbers), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Small spaced uppercase labels (nav, links, eyebrows) */
+@utility label-caps {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+/* Slow zoom on hero slides */
+@keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.14); } }
+.kenburns { animation: kenburns 9s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .kenburns { animation: none; } }
+
+/* ---------- Kalyana Frames extras ---------- */
+
+/* Heart-shaped mask for photos and collages */
+@utility heart-mask {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 92 C50 92 0 60 0 27 C0 11 12 0 26 0 C37 0 45 6 50 15 C55 6 63 0 74 0 C88 0 100 11 100 27 C100 60 50 92 50 92Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 92 C50 92 0 60 0 27 C0 11 12 0 26 0 C37 0 45 6 50 15 C55 6 63 0 74 0 C88 0 100 11 100 27 C100 60 50 92 50 92Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Indian jharokha arch frame */
+@utility arch { border-radius: 999px 999px 4px 4px; }
+
+/* Polaroid print */
+@utility polaroid {
+  background: #fff;
+  padding: 10px 10px 42px;
+  box-shadow: 0 12px 28px rgba(31, 21, 18, 0.18);
+}
+
+/* Ornate gold picture frame */
+@utility gold-frame {
+  padding: 12px;
+  background: linear-gradient(135deg, #e9cf8a, #b8892f 35%, #f3dc9c 55%, #a37722 80%, #e3c378);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 0 16px 30px rgba(31, 21, 18, 0.25);
+}
+
+/* Patterned wall behind the hanging frames */
+.wall-bg {
+  background-color: #f3ebe0;
+  background-image: radial-gradient(rgba(142, 42, 42, 0.07) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+/* Film strip sprocket holes */
+.film-strip {
+  background: #151010;
+  padding: 26px 0;
+  background-image:
+    radial-gradient(circle at 50% 50%, #f3ebe0 0 4px, transparent 4.5px),
+    radial-gradient(circle at 50% 50%, #f3ebe0 0 4px, transparent 4.5px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 0 100%;
+  background-repeat: repeat-x;
+}
+
+/* Falling marigold petals */
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(60px, 110vh, 0) rotate(540deg); opacity: 0.9; }
+}
+.petal { position: absolute; top: 0; width: 14px; height: 10px; border-radius: 70% 0 70% 0; animation: petal-fall linear infinite; }
+
+/* Welcome intro */
+@keyframes fly-in {
+  from { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(0.3); }
+  to { opacity: 1; transform: translate(0, 0) rotate(var(--r)) scale(1); }
+}
+.fly-in { animation: fly-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); letter-spacing: 0.3em; } to { opacity: 1; transform: none; } }
+.rise { animation: rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes glow-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(196, 151, 63, 0.55); } 50% { box-shadow: 0 0 0 14px rgba(196, 151, 63, 0); } }
+.glow-pulse { animation: glow-pulse 2.2s ease-in-out infinite; }
+
+@keyframes curtain-l { to { transform: translateX(-101%); } }
+@keyframes curtain-r { to { transform: translateX(101%); } }
+.curtain-l { animation: curtain-l 1.6s 0.4s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.curtain-r { animation: curtain-r 1.6s 0.4s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 50s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fly-in, .rise, .glow-pulse, .marquee, .petal { animation: none !important; opacity: 1; transform: none; }
+  .curtain-l, .curtain-r { display: none; }
+}
