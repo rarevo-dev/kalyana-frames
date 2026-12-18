@@ -40,11 +40,11 @@ export function WelcomeIntro() {
       </div>
 
       {/* heart of whole photo prints stuck on the wall */}
-      <div className="absolute left-1/2 top-[37%] -translate-x-1/2 -translate-y-1/2">
-        <HeartWall width="min(94vw, 72vh, 760px)" animate baseDelay={1.4} />
+      <div className="absolute left-1/2 top-[35%] -translate-x-1/2 -translate-y-1/2">
+        <HeartWall width="min(94vw, 64vh, 760px)" animate baseDelay={1.4} />
       </div>
 
-      <div className="absolute inset-x-0 top-[73%] flex flex-col items-center px-6 text-center">
+      <div className="absolute inset-x-0 top-[70%] flex flex-col items-center px-6 text-center">
           <p className="rise label-caps text-brand" style={{ animationDelay: "3.2s" }}>शुभ विवाह · Welcome</p>
           <h1 className="rise title-serif mt-3 text-[clamp(30px,6.4vmin,60px)]" style={{ animationDelay: "3.5s" }}>
             Kalyana <span className="amp text-gold">&</span> Frames
