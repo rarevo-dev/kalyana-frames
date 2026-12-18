@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { photos } from "@/data/site";
+import { aspects } from "@/data/aspects";
 
 const srcs = photos.map((x) => x.src);
 const pick = (start: number, n: number) => Array.from({ length: n }, (_, i) => srcs[(start + i) % srcs.length]);
@@ -20,12 +21,14 @@ export function HeartCollage({ size = "min(88vw, 560px)", start = 0 }: { size?: 
   );
 }
 
-/** One big photo cut into a heart. */
+/** One whole photo as a taped print on the wall (no cropping). */
 export function HeartPhoto({ src, className = "" }: { src: string; className?: string }) {
+  const ar = aspects[src] ?? 1.5;
   return (
-    <div className={`relative ${className}`} style={{ aspectRatio: "100 / 92" }}>
-      <div className="heart-mask absolute inset-0">
-        <Image src={src} alt="" fill sizes="(min-width:768px) 40vw, 90vw" quality={80} className="object-cover" />
+    <div className={`relative mx-auto bg-white p-2.5 pb-8 shadow-[0_12px_28px_rgba(31,21,18,0.2)] rotate-[-2deg] md:p-3 md:pb-10 ${className}`} style={{ maxWidth: ar < 1 ? "75%" : "100%" }}>
+      <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 rotate-2 bg-[#efe2c4]/90 shadow-sm" />
+      <div className="relative w-full" style={{ aspectRatio: String(ar) }}>
+        <Image src={src} alt="" fill sizes="(min-width:768px) 40vw, 90vw" quality={80} className="object-contain" />
       </div>
     </div>
   );
@@ -108,6 +111,58 @@ export function FilmStrip({ start = 0 }: { start?: number }) {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Heart pattern of whole photo prints stuck on a wall (no cropping — each print keeps its own shape). */
+const HEART_ROWS: number[][] = [
+  [1, 2, 6, 7],
+  [0, 1, 2, 3, 5, 6, 7, 8],
+  [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  [1, 2, 3, 4, 5, 6, 7],
+  [2, 3, 4, 5, 6],
+  [3, 4, 5],
+  [4],
+];
+
+export function heartCells() {
+  const cells: { row: number; col: number; i: number }[] = [];
+  HEART_ROWS.forEach((cols, row) => cols.forEach((col) => cells.push({ row, col, i: cells.length })));
+  return cells;
+}
+
+export function HeartWall({ width = "min(92vw, 640px)", start = 0, animate = false, baseDelay = 1.2 }: { width?: string; start?: number; animate?: boolean; baseDelay?: number }) {
+  const cells = heartCells();
+  return (
+    <div className="relative mx-auto grid grid-cols-9 grid-rows-8 gap-[1.2%]" style={{ width, aspectRatio: "9 / 8" }}>
+      {cells.map(({ row, col, i }) => {
+        const ph = photos[(start + i * 7) % photos.length];
+        const rot = ((i * 37) % 9) - 4;
+        const dist = Math.hypot(col - 4, row - 3);
+        const ar = aspects[ph.src] ?? 1.5;
+        return (
+          <div key={i} className="flex items-center justify-center" style={{ gridRow: row + 1, gridColumn: col + 1 }}>
+            <div
+              className={`relative bg-white p-[4%] shadow-[0_4px_10px_rgba(31,21,18,0.28)] transition duration-300 hover:z-10 hover:scale-[1.8] ${animate ? "fly-in" : ""}`}
+              style={{
+                width: `${Math.min(1, ar) * 100}%`,
+                transform: animate ? undefined : `rotate(${rot}deg)`,
+                ["--r" as string]: `${rot}deg`,
+                ["--fx" as string]: `${(col - 4) * 30}px`,
+                ["--fy" as string]: `${(row - 3) * 30 - 40}px`,
+                ["--fr" as string]: `${rot * 6}deg`,
+                animationDelay: animate ? `${baseDelay + dist * 0.22 + (i % 4) * 0.04}s` : undefined,
+              }}
+            >
+              <div className="relative w-full" style={{ aspectRatio: String(ar) }}>
+                <Image src={ph.src} alt="" fill sizes="140px" quality={60} className="object-contain" />
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

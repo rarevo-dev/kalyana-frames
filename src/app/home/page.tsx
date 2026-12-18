@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Quote } from "lucide-react";
 import { ButtonLink, Container, Flourish, SectionTitle } from "@/components/ui";
-import { Collage, FilmStrip, HeartCollage, PolaroidWall } from "@/components/Albums";
+import { Collage, FilmStrip, HeartWall, PolaroidWall } from "@/components/Albums";
 import { FilmGrid } from "@/components/Films";
 import { p, services, stats, stories } from "@/data/site";
 
@@ -42,7 +42,7 @@ export default function Home() {
             </div>
             <ButtonLink href="/about" variant="outline" className="mt-8">Meet the team</ButtonLink>
           </div>
-          <HeartCollage />
+          <div className="wall-bg p-5 md:p-10"><HeartWall width="100%" /></div>
         </Container>
       </section>
 

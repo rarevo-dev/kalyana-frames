@@ -1,5 +1,5 @@
 import { BookAlbum } from "@/components/BookAlbum";
-import { Collage, FilmStrip, FrameWall, HeartCollage, HeartPhoto, PolaroidWall } from "@/components/Albums";
+import { Collage, FilmStrip, FrameWall, HeartWall, HeartPhoto, PolaroidWall } from "@/components/Albums";
 import { Container, PageHero, SectionTitle } from "@/components/ui";
 import { p } from "@/data/site";
 
@@ -12,16 +12,8 @@ export default function AlbumsPage() {
 
       <section className="py-20 md:py-24">
         <Container>
-          <SectionTitle eyebrow="Style 1" title="The heart album" text="Dozens of moments from your day, arranged into one heart." />
-          <div className="mt-12 grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
-            <HeartCollage size="min(90vw, 620px)" start={3} />
-            <div className="grid grid-cols-2 gap-6">
-              <HeartPhoto src={p("couple-lights-close")} />
-              <HeartPhoto src={p("bride-pink")} />
-              <HeartPhoto src={p("varmala-couple")} />
-              <HeartPhoto src={p("bride-south")} />
-            </div>
-          </div>
+          <SectionTitle eyebrow="Style 1" title="The heart album" text="Whole photo prints from your day, stuck on the wall in the shape of a heart." />
+          <div className="wall-bg mt-12 px-4 py-10 md:py-16"><div className="mx-auto max-w-[820px]"><HeartWall width="100%" start={3} /></div></div>
         </Container>
       </section>
 
