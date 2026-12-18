@@ -1,0 +1,11 @@
+:HL["/kalyana-frames/_next/static/chunks/34juz8a2nhaio.css","style"]
+:HL["/kalyana-frames/_next/static/media/093faa4ea115d562-s.p.2-xp52nt0loub.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/2f6602f023305084-s.p.1m13j5pjyugba.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/3fd236f0b876cc31-s.p.33u6slx3exank.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/5722f65fbf571a86-s.p.2eby0yrg01v4v.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/6873f4f49904bdbd-s.p.2adce56gso3ku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/e3c2ed700764c530-s.p.1m3e1vmer71ef.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"priya-karan","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"stories","h":96,"c":"$Q2"}]]
+0:{"b":"A4zJP9J4wPML5jm5ussS0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

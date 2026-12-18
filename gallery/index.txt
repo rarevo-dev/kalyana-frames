@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/kalyana-frames/_next/static/chunks/31hqv4v7hwxgl.js"
+3:I[24738,["$2"],"Chrome"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+9:"/kalyana-frames/_next/static/chunks/2ms_pngtkp1a2.js"
+a:I[5500,["$2","$9"],"Image"]
+b:I[13597,["$2","$9"],"Gallery"]
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+15:I[68027,["$2"],"default",1]
+:HL["/kalyana-frames/_next/static/chunks/34juz8a2nhaio.css","style"]
+:HL["/kalyana-frames/_next/static/media/093faa4ea115d562-s.p.2-xp52nt0loub.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/2f6602f023305084-s.p.1m13j5pjyugba.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/3fd236f0b876cc31-s.p.33u6slx3exank.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/5722f65fbf571a86-s.p.2eby0yrg01v4v.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/6873f4f49904bdbd-s.p.2adce56gso3ku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/kalyana-frames/_next/static/media/e3c2ed700764c530-s.p.1m3e1vmer71ef.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+7:X
+8:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[[["$","section",null,{"className":"relative flex h-[52vh] min-h-[380px] items-end overflow-hidden bg-night text-white md:h-[62vh]","children":[["$","$La",null,{"src":"/photos/mandap-day.webp","alt":"","fill":true,"priority":true,"sizes":"100vw","quality":80,"className":"kenburns object-cover","style":{"objectPosition":"50% 35%"}}],["$","div",null,{"className":"absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/45"}],["$","div",null,{"className":"absolute inset-x-4 bottom-4 top-[92px] border border-white/25 md:inset-x-8 md:bottom-8 md:top-[112px]"}],["$","div",null,{"className":"site-container relative pb-16 text-center md:pb-24","children":[["$","h1",null,{"className":"title-serif text-[40px] md:text-[68px]","children":"The Gallery"}],["$","p",null,{"className":"mx-auto mt-3 max-w-xl text-[15px] text-white/85 md:text-[17px]","children":"Brides, couples, rituals, haldi & mehendi — tap any photo to view it large."}]]}]]}],["$","section",null,{"className":"py-14 md:py-20","children":["$","div",null,{"className":"site-container ","children":["$","$Lb",null,{}]}]}]],[["$","script","script-0",{"src":"/kalyana-frames/_next/static/chunks/2ms_pngtkp1a2.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+6:[["children",{"s":"gallery","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Q8"}]]
+0:{"P":null,"c":["","gallery",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/kalyana-frames/_next/static/chunks/34juz8a2nhaio.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/kalyana-frames/_next/static/chunks/31hqv4v7hwxgl.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"wEvEkG_variable He0UlG_variable RAFnEa_variable ChKpRW_variable","children":["$","body",null,{"children":["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]]}],"p":false,"v":null},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/kalyana-frames/_next/static/chunks/34juz8a2nhaio.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"A4zJP9J4wPML5jm5ussS0"}
+7:C
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+e:null
+14:[["$","title","0",{"children":"Gallery — Kalyana Frames"}],["$","meta","1",{"name":"description","content":"Candid wedding photography, cinematic films and heirloom albums for Indian weddings across India and abroad."}]]

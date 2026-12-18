@@ -1,0 +1,4 @@
+:HL["/kalyana-frames/_next/static/chunks/34juz8a2nhaio.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"A4zJP9J4wPML5jm5ussS0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

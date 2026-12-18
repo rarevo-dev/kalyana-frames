@@ -1,0 +1,7 @@
+cache/
+server/
+types/
+diagnostics/
+build/
+trace*
+*.json
